@@ -1,0 +1,9 @@
+# Large raw dataset - not meant to live in the repo. Reviewers/graders
+# supply their own candidates.jsonl path via --candidates.
+data/candidates.jsonl
+data/candidates.jsonl.gz
+*.pyc
+__pycache__/
+.pytest_cache/
+*.egg-info/
+.DS_Store

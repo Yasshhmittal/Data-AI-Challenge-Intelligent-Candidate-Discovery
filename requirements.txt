@@ -1,0 +1,16 @@
+# Core dependencies - required, no network access needed at ranking time
+numpy>=1.24
+pandas>=2.0
+scikit-learn>=1.3
+scipy>=1.10
+
+# Optional dependency - semantic_similarity.py auto-detects this and falls
+# back cleanly to the TF-IDF/SVD backend if it's not installed or if no
+# model is cached locally. Install this ONLY if you also pre-download/cache
+# the all-MiniLM-L6-v2 model before ranking, since the ranker enforces
+# HF_HUB_OFFLINE=1 (no network fetch at ranking time) per the no-network
+# compute constraint.
+# sentence-transformers>=2.2
+
+# Dev/test only
+# pytest>=7.0

@@ -37,3 +37,11 @@ Total expected ranking runtime: well under the 5-minute (300s) budget, with
 substantial headroom even on a single core. A 16GB/CPU-only grading machine
 with more cores available should comfortably clear this with margin to
 spare, including the sentence-transformers upgrade path if available.
+
+## Peak memory (full 100K candidates, end-to-end `rank.py` run)
+
+Measured via `resource.getrusage(RUSAGE_SELF).ru_maxrss` wrapping the full
+`rank.main()` call (load -> semantic index -> score -> rank -> write CSV):
+
+**Peak RSS: 1,764 MB (~1.76GB)** - against a 16GB budget, and on a sandbox
+with only ~3.9GB total RAM available in the first place.
