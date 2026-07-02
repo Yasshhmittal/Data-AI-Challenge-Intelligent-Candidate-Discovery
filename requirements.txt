@@ -1,6 +1,5 @@
 # Core dependencies - required, no network access needed at ranking time
 numpy>=1.24
-pandas>=2.0
 scikit-learn>=1.3
 scipy>=1.10
 
@@ -12,5 +11,4 @@ scipy>=1.10
 # compute constraint.
 # sentence-transformers>=2.2
 
-# Dev/test only
-# pytest>=7.0
+# Dev/test dependencies live in requirements-dev.txt

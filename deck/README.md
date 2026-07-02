@@ -4,9 +4,10 @@
 `deck.pptx` via PptxGenJS. The required submission deliverable is the PDF at
 the repo root: `../Redrob_Ranker_Approach.pdf`.
 
-To regenerate:
+To regenerate from the repo root:
 ```bash
 npm install -g pptxgenjs react-icons react react-dom sharp
-node build_deck.js
-soffice --headless --convert-to pdf deck.pptx
+node deck/build_deck.js
+soffice --headless --convert-to pdf deck/deck.pptx --outdir .
+mv deck.pdf Redrob_Ranker_Approach.pdf
 ```

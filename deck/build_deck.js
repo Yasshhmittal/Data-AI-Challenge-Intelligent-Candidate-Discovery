@@ -1,3 +1,4 @@
+const path = require("path");
 const pptxgen = require("pptxgenjs");
 const React = require("react");
 const ReactDOMServer = require("react-dom/server");
@@ -533,7 +534,8 @@ async function buildDeck() {
     s.addNotes("Close on the architecture decision, not the tooling - that's the part that's actually validated and the part we'd defend if challenged.");
   }
 
-  await pres.writeFile({ fileName: "/home/claude/redrob-ranker/deck/deck.pptx" });
+  const outputPath = path.join(__dirname, "deck.pptx");
+  await pres.writeFile({ fileName: outputPath });
   console.log("All 10 slides written");
 }
 

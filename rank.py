@@ -42,13 +42,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "src"))
 from data_model import load_candidates  # noqa: E402
 from reasoning import generate_reasoning  # noqa: E402
 from scoring import score_candidate  # noqa: E402
-from semantic_similarity import build_semantic_index  # noqa: E402
 
 TOP_N = 100
 CSV_HEADER = ["candidate_id", "rank", "score", "reasoning"]
 
 
 def run_ranking(candidates_path: str, top_n: int = TOP_N, use_sentence_transformers: bool = True):
+    # Import lazily so lightweight tests can import rank.py without pulling
+    # in the full scikit-learn stack unless they actually run ranking.
+    from semantic_similarity import build_semantic_index  # noqa: E402
+
     t_start = time.time()
 
     print(f"[1/4] Loading candidates from {candidates_path} ...", file=sys.stderr)

@@ -2,6 +2,9 @@
 # supply their own candidates.jsonl path via --candidates.
 data/candidates.jsonl
 data/candidates.jsonl.gz
+submission.csv
+Redrob_Ranker_Approach.pdf
+deck/deck.pptx
 *.pyc
 __pycache__/
 .pytest_cache/
